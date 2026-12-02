@@ -52,6 +52,8 @@ func RunSync(ctx context.Context, configFile string) error {
 
 	if config.Runtime.SentryDSN != "" {
 		initSentry(config.Runtime)
+		// CaptureException only queues events, so send them before the process exits or the Lambda is frozen
+		defer sentry.Flush(2 * time.Second)
 	}
 
 	// Instantiate Source

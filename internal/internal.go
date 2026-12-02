@@ -186,7 +186,7 @@ func processExpressions(logger *log.Logger, config Config, person Person) Person
 //   - it generates the lists of people to change, update and delete
 //   - if dryRun is true, it prints those lists, otherwise it makes the associated changes
 //
-// If ctx is done while changes are being applied, the destination stops starting new changes and RunSyncSet returns an
+// If ctx is done while changes are being applied, the destination begins no new changes and RunSyncSet returns an
 // error saying the changes may be incomplete.
 func RunSyncSet(ctx context.Context, logger *log.Logger, source Source, destination Destination, config Config) error {
 	sourcePeople, err := source.ListUsers(ctx, GetSourceAttributes(config.AttributeMap))
@@ -417,8 +417,8 @@ func Sleep(ctx context.Context, d time.Duration) error {
 	}
 }
 
-// UntilDone yields the pairs from seq until ctx is done, then stops. Use it to stop starting new work after
-// cancellation, without a ctx check in the loop body:
+// UntilDone yields the pairs from seq until ctx is done, then stops. Range over it so that a loop begins no new work
+// once ctx is canceled, without a ctx check in the loop body:
 //
 //	for _, person := range UntilDone(ctx, slices.All(people)) { ... }
 func UntilDone[K, V any](ctx context.Context, seq iter.Seq2[K, V]) iter.Seq2[K, V] {

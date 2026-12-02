@@ -17,6 +17,7 @@ func main() {
 
 	// Stop the sync cleanly (and report on it) on Ctrl-C or SIGTERM
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	context.AfterFunc(ctx, stop) // after the first signal, restore default handling so a second Ctrl-C kills the process
 	err := sync.RunSync(ctx, configFile)
 	stop()
 	if err != nil {

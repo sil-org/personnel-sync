@@ -46,8 +46,9 @@ func TestBatchTimer_WaitOnBatchCanceled(t *testing.T) {
 	defer cancel()
 
 	b := NewBatchTimer(1, 3600)
-	// The first batch doesn't wait (Init computes endTime before setting SecondsPerBatch), so wait on the second
-	b.WaitOnBatch(t.Context())
+	// Init again so the current batch ends an hour from now. The batch NewBatchTimer starts currently ends immediately,
+	// because Init computes the end time before it sets SecondsPerBatch. The second Init sees the value from the first.
+	b.Init(1, 3600)
 
 	start := time.Now()
 	b.WaitOnBatch(ctx)

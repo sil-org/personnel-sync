@@ -86,7 +86,7 @@ var LogLevels = map[syslog.Priority]string{
 }
 
 // Destination is implemented by each sync destination. The ctx passed to ListUsers and ApplyChangeSet bounds all
-// outbound requests; when it is done, implementations should stop starting new work and return promptly.
+// outbound requests; when it is done, implementations should begin no new work and return promptly.
 type Destination interface {
 	ForSet(syncSetJson json.RawMessage) error
 	ListUsers(ctx context.Context, desiredAttrs []string) ([]Person, error)

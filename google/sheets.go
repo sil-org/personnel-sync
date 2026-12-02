@@ -83,8 +83,9 @@ func initSheetsService(ctx context.Context, auth GoogleAuth, adminEmail string, 
 
 	config.Subject = adminEmail
 
-	// The token client deliberately ignores ctx cancellation. Once ApplyChangeSet starts writing, it continues even if
-	// ctx is canceled, and those writes may need to refresh the token.
+	// Once ApplyChangeSet starts writing, it continues even if ctx is canceled, and those writes may need to refresh the
+	// token, so the token client must not inherit ctx's cancellation. (oauth2 doesn't currently use ctx to cancel token
+	// requests anyway, but this shouldn't depend on that.)
 	svc, err := sheets.NewService(ctx, option.WithHTTPClient(config.Client(context.WithoutCancel(ctx))))
 	if err != nil {
 		return nil, fmt.Errorf("unable to create sheets service, error: %s", err)
