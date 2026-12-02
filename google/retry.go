@@ -144,14 +144,16 @@ func isRetryable(method string, code int) bool {
 		http.StatusServiceUnavailable,
 		http.StatusGatewayTimeout:
 		return isIdempotent(method)
+	default:
+		return false
 	}
-	return false
 }
 
 func isIdempotent(method string) bool {
 	switch method {
 	case http.MethodGet, http.MethodHead, http.MethodOptions, http.MethodPut, http.MethodDelete:
 		return true
+	default:
+		return false
 	}
-	return false
 }
