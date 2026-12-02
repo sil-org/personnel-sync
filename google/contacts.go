@@ -466,6 +466,7 @@ func (g *GoogleContacts) initGoogleClient(ctx context.Context) error {
 
 	config.Subject = g.GoogleConfig.DelegatedAdminEmail
 	g.Client = *config.Client(ctx)
+	g.Client.Transport = newRetryTransport(g.Client.Transport)
 
 	return nil
 }
