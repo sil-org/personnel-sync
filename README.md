@@ -16,6 +16,17 @@ which must be an integer between 1 and 600 inclusive.
 Alternatively, you can override the default value and the environment variable value by adding
 an `HttpTimeoutSeconds` entry in the `ExtraJSON` entry of your `Source`/`Destination` config entry.
 
+## Retries
+
+Google API requests (Groups, Users, Sheets, Contacts) that fail with HTTP 429 are retried up to 5 times, with
+exponential backoff starting at 1 second (capped at 32 seconds) or as long as the API's `Retry-After` header asks.
+Transient server errors (500, 502, 503, 504) are retried the same way, except for requests that create something.
+No retry is started that would run past the sync's deadline.
+
+REST API requests that fail with HTTP 429 are retried up to 3 times, starting at 1 second or as `Retry-After` asks.
+
+These settings are not configurable.
+
 # Config
 
 ## Email Alerts

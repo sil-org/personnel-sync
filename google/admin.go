@@ -25,6 +25,7 @@ func initGoogleAdminService(ctx context.Context, auth GoogleAuth, adminEmail str
 
 	config.Subject = adminEmail
 	client := config.Client(ctx)
+	client.Transport = newRetryTransport(client.Transport)
 
 	adminService, err := admin.NewService(ctx, option.WithHTTPClient(client))
 	if err != nil {
